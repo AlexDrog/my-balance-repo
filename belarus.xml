@@ -2,7 +2,7 @@
 <catalog>
     <category id="internet" name="Интернет" order="1">
         <subcaterogy id="beltelecom" name="Белтелеком" order="1">
-            <provider id="inet_by_mybeltelecom" name="Белтелеком (Мой Белтелеком)" type="xml" xml="inet_by_mybeltelecom.xml" md5="ВСТАВЬТЕ_MD5_ФАЙЛА_inet_by_mybeltelecom" order="1"/>
+            <provider id="inet_by_mybeltelecom" name="Белтелеком (Мой Белтелеком)" type="xml" xml="inet_by_mybeltelecom.xml" md5="81cc0163a772ef4ec8aa2c6255c5bfd7" order="1"/>
         </subcaterogy>
     </category>
 </catalog>
