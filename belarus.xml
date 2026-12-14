@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<catalog>
+    <category id="internet" name="Интернет" order="1">
+        <subcaterogy id="beltelecom" name="Белтелеком" order="1">
+            <provider id="inet_by_mybeltelecom" name="Белтелеком (Мой Белтелеком)" type="xml" xml="inet_by_mybeltelecom.xml" md5="ВСТАВЬТЕ_MD5_ФАЙЛА_inet_by_mybeltelecom" order="1"/>
+        </subcaterogy>
+    </category>
+</catalog>

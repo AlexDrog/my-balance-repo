@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<provider url="https://beltelecom.by" loginInputType="text">
+    <!-- 1. Авторизация и получение access_token -->
+    <http type="POST_DATA" url="https://beltelecom.by" required="true">
+        <header name="Content-Type" value="application/json"/>
+        <header name="Accept" value="application/json"/>
+        <header name="hl" value="ru"/>
+        <header name="X-Client" value="web"/>
+        <header name="Origin" value="https://beltelecom.by"/>
+        <header name="Referer" value="https://beltelecom.by"/>
+        <param name="data" value='{"username":"${account.login}","password":"${account.password}"}'/>
+        <json required="true">
+            <var name="token" value="${json.access_token}"/>
+        </json>
+    </http>
+
+    <!-- 2. Получение списка договоров и баланса -->
+    <http type="GET" url="https://beltelecom.by" required="true">
+        <header name="Authorization" value="Bearer ${var.token}"/>
+        <header name="Accept" value="application/json"/>
+        <header name="Origin" value="https://beltelecom.by"/>
+        <header name="Referer" value="https://beltelecom.by"/>
+        <search regex='"balance"\s*:\s*([-0-9.]+)' group="1" required="true">
+            <balance units="руб." type="double"/>
+        </search>
+        <search regex='"name"\s*:\s*"([^"]+)"' group="1">
+            <balance type="text" index="1"/>
+        </search>
+    </http>
+
+    <!-- 3. Выход из кабинета -->
+    <http type="POST_DATA" url="https://beltelecom.by" ignore="400,401,403,404,500">
+        <header name="Content-Type" value="application/json"/>
+        <header name="Authorization" value="Bearer ${var.token}"/>
+        <header name="X-Client" value="web"/>
+        <param name="data" value="{}"/>
+    </http>
+</provider>
