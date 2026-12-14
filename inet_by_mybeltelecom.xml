@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<provider url="https://beltelecom.by" loginInputType="text">
+<provider url="https://api.beltelecom.by" loginInputType="text">
     <!-- 1. Авторизация и получение access_token -->
     <http type="POST_DATA" url="https://beltelecom.by" required="true">
         <header name="Content-Type" value="application/json"/>
